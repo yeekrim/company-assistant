@@ -6,11 +6,12 @@
 import hashlib
 import json
 import threading
-from datetime import date, datetime
+from datetime import date
 from pathlib import Path
 
 import duckdb
 
+from app.core.clock import utc_now
 from app.core.config import settings
 from app.tables.extractor import ExtractedTable
 
@@ -90,7 +91,7 @@ def save_tables(company_id: int, doc_name: str, tables: list[ExtractedTable]) ->
                 con.execute(
                     "INSERT INTO _tables VALUES (?, ?, ?, ?, ?, ?)",
                     [name, doc_name, t.title, json.dumps(columns, ensure_ascii=False),
-                     len(t.rows), datetime.utcnow()],
+                     len(t.rows), utc_now()],
                 )
                 saved.append({"table_name": name, "title": t.title, "columns": columns,
                               "row_count": len(t.rows)})

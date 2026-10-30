@@ -1,8 +1,8 @@
 import logging
-from datetime import datetime
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, delete
+from app.core.clock import utc_now
 from app.core.database import get_db
 from app.core.security import decode_token
 from app.models.db_models import User, Conversation, Message
@@ -116,7 +116,7 @@ async def chat(
             if cosine_sim >= 0.7:
                 history.append({"role": m.role, "content": m.content})
 
-    user_time = datetime.utcnow()
+    user_time = utc_now()
     user_msg = Message(
         conversation_id=conversation.id,
         role="user",
@@ -140,7 +140,7 @@ async def chat(
         role="assistant",
         content=answer,
         sources=sources,
-        created_at=datetime.utcnow(),
+        created_at=utc_now(),
     )
     db.add(assistant_msg)
     await db.commit()

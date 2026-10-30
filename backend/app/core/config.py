@@ -1,4 +1,4 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     DATABASE_URL: str
@@ -11,7 +11,6 @@ class Settings(BaseSettings):
     NVIDIA_API_KEY: str = ""
     TABLE_STORE_DIR: str = "data/tables"
 
-    class Config:
-        env_file = ".env"
+    model_config = SettingsConfigDict(env_file=".env")
 
 settings = Settings()
